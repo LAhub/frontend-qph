@@ -1,0 +1,98 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="pi pi-box"></i>
+      </div>
+      <h1>ProductHub</h1>
+      <p>Gestiona tu inventario con precisión y elegancia</p>
+    </div>
+    <div class="features">
+      <div class="feature-item">
+        <i class="pi pi-check-circle"></i>
+        <span>Control total de inventario</span>
+      </div>
+      <div class="feature-item">
+        <i class="pi pi-check-circle"></i>
+        <span>Operaciones CRUD en tiempo real</span>
+      </div>
+      <div class="feature-item">
+        <i class="pi pi-check-circle"></i>
+        <span>Seguridad JWT integrada</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <div class="login-header">
+        <h2>Bienvenido</h2>
+        <p>Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+
+        <div class="field-group">
+          <label for="username">
+            <i class="pi pi-user"></i>
+            Usuario
+          </label>
+          <input
+            pInputText
+            id="username"
+            formControlName="username"
+            placeholder="Ingresa tu usuario"
+            autocomplete="username"
+            [ngClass]="{'p-invalid': form.get('username')?.invalid && form.get('username')?.touched}"
+          />
+          @if (form.get('username')?.invalid && form.get('username')?.touched) {
+            <small class="field-error">
+              <i class="pi pi-exclamation-circle"></i>
+              El usuario es requerido
+            </small>
+          }
+        </div>
+
+        <div class="field-group">
+          <label for="password">
+            <i class="pi pi-lock"></i>
+            Contraseña
+          </label>
+          <p-password
+            id="password"
+            formControlName="password"
+            placeholder="Ingresa tu contraseña"
+            [feedback]="false"
+            [toggleMask]="true"
+            styleClass="w-full"
+            inputStyleClass="w-full"
+            [ngClass]="{'p-invalid': form.get('password')?.invalid && form.get('password')?.touched}"
+          />
+          @if (form.get('password')?.invalid && form.get('password')?.touched) {
+            <small class="field-error">
+              <i class="pi pi-exclamation-circle"></i>
+              La contraseña es requerida
+            </small>
+          }
+        </div>
+
+        @if (errorMessage) {
+          <div class="error-banner">
+            <i class="pi pi-times-circle"></i>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <p-button
+          type="submit"
+          label="Iniciar Sesión"
+          icon="pi pi-sign-in"
+          styleClass="login-btn"
+          [loading]="loading"
+          [disabled]="form.invalid"
+        />
+
+      </form>
+    </div>
+  </div>
+</div>
